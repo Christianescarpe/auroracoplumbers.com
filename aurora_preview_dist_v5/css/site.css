@@ -183,15 +183,16 @@ button {
 }
 
 .nav-toggle {
-  min-height: 40px;
+  order: 3;
+  min-height: 36px;
   border-radius: 2px;
   border: 1px solid rgba(255, 255, 255, 0.28);
   background: var(--forest);
   color: var(--white);
-  padding: 0.35rem 0.9rem;
+  padding: 0.35rem 0.75rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
@@ -230,6 +231,7 @@ button {
 }
 
 .site-nav {
+  order: 4;
   display: none;
   flex-basis: 100%;
   border-top: 1px solid var(--forest);
@@ -2025,9 +2027,11 @@ h3 {
 
 /* Phone Call CTA (used once live phone routing is enabled) */
 .header-cta {
+  order: 2;
   margin-left: auto;
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
 }
 
 .btn-call {
@@ -2035,19 +2039,26 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  min-height: 40px;
-  padding: 0.45rem 1.1rem;
+  min-height: 36px;
+  padding: 0.35rem 0.72rem;
   border-radius: 2px;
   background: var(--accent);
   color: var(--white);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
   border: 1px solid var(--accent);
   white-space: nowrap;
+}
+
+.call-panel .btn-call {
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  font-size: 1rem;
+  margin-bottom: 1rem;
 }
 
 .btn-call:hover {
@@ -2253,13 +2264,23 @@ h3 {
     font-size: 1.18rem;
   }
 
-  .header-action {
+  .header-action,
+  .header-cta {
+    order: 0;
     display: inline-flex;
     flex: 0 0 auto;
+    margin-left: 0;
+  }
+
+  .header-cta .btn-call {
+    min-height: 38px;
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
   }
 
   .site-nav,
   .site-nav.is-open {
+    order: 0;
     display: block;
     flex-basis: auto;
     border-top: 0;
