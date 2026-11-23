@@ -224,20 +224,66 @@ def breadcrumb_ld(site: dict, page: dict) -> str:
 
 def nav_html(site: dict, page: dict) -> str:
     del site
-    links = [
-        ("/", "Home"),
-        ("/services/", "Which repair"),
-        ("/services/sewer-line-repair/", "Sewer lines"),
-        ("/services/water-heater-replacement/", "Water heaters"),
-        ("/guides/plumbing-quote-checklist/", "Quote list"),
-        ("/areas/", "Nearby cities"),
-        ("/how-it-works/", "How it works"),
+    cur = page["path"]
+    services_links = [
+        ("/services/sewer-line-repair/", "Sewer Line Repair"),
+        ("/services/sewer-camera-inspection/", "Sewer Camera Inspection"),
+        ("/services/trenchless-sewer-repair/", "Trenchless Sewer Repair"),
+        ("/services/drain-cleaning/", "Drain Cleaning"),
+        ("/services/hydro-jetting/", "Hydro-Jetting"),
+        ("/services/water-heater-replacement/", "Water Heater Replacement"),
+        ("/services/water-heater-repair/", "Water Heater Repair"),
+        ("/services/tankless-water-heater-installation/", "Tankless Water Heaters"),
+        ("/services/water-line-repair/", "Water Line Repair"),
+        ("/services/leak-detection/", "Leak Detection"),
+        ("/services/gas-line-repair-installation/", "Gas Line Repair"),
+        ("/services/sump-pump-repair-installation/", "Sump Pump Repair"),
     ]
-    parts = []
-    for href, label in links:
-        current = " aria-current=\"page\"" if href == page["path"] else ""
-        parts.append(f'<li><a href="{esc(href)}"{current}>{esc(label)}</a></li>')
-    return "\n".join(parts)
+    area_links = [
+        ("/areas/centennial/", "Centennial"),
+        ("/areas/denver/", "Denver"),
+        ("/areas/parker/", "Parker"),
+        ("/areas/littleton/", "Littleton"),
+        ("/areas/highlands-ranch/", "Highlands Ranch"),
+        ("/areas/castle-rock/", "Castle Rock"),
+        ("/areas/lakewood/", "Lakewood"),
+        ("/areas/greenwood-village/", "Greenwood Village"),
+        ("/areas/englewood/", "Englewood"),
+        ("/areas/commerce-city/", "Commerce City"),
+        ("/areas/thornton/", "Thornton"),
+        ("/areas/arvada/", "Arvada"),
+    ]
+
+    def dd_items(rows: list[tuple[str, str]]) -> str:
+        out = []
+        for href, label in rows:
+            c = ' aria-current="page"' if href == cur else ""
+            out.append(f'<li><a href="{esc(href)}"{c}>{esc(label)}</a></li>')
+        return "\n".join(out)
+
+    home_cur = ' aria-current="page"' if cur == "/" else ""
+    svc_cur = ' aria-current="page"' if cur == "/services/" else ""
+    area_cur = ' aria-current="page"' if cur == "/areas/" else ""
+    guides_cur = ' aria-current="page"' if cur == "/guides/" else ""
+    quote_cur = ' aria-current="page"' if cur == "/guides/plumbing-quote-checklist/" else ""
+    how_cur = ' aria-current="page"' if cur == "/how-it-works/" else ""
+
+    return "\n".join([
+        f'<li><a href="/"{home_cur}>Home</a></li>',
+        f'<li class="nav-dropdown">'
+        f'<div class="nav-dropdown-trigger"><a href="/services/"{svc_cur}>Services</a>'
+        f'<button type="button" class="nav-dd-toggle" aria-expanded="false" aria-controls="dd-services" aria-label="Toggle Services menu"><span aria-hidden="true">&#9662;</span></button></div>'
+        f'<div id="dd-services" class="nav-dd-menu" role="region" aria-label="Services"><ul class="nav-dd-list">{dd_items(services_links)}</ul>'
+        f'<div class="nav-dd-footer"><a class="nav-dd-all" href="/services/">All 37 Repair Services &rarr;</a></div></div></li>',
+        f'<li class="nav-dropdown">'
+        f'<div class="nav-dropdown-trigger"><a href="/areas/"{area_cur}>Locations</a>'
+        f'<button type="button" class="nav-dd-toggle" aria-expanded="false" aria-controls="dd-locations" aria-label="Toggle Locations menu"><span aria-hidden="true">&#9662;</span></button></div>'
+        f'<div id="dd-locations" class="nav-dd-menu" role="region" aria-label="Locations"><ul class="nav-dd-list">{dd_items(area_links)}</ul>'
+        f'<div class="nav-dd-footer"><a class="nav-dd-all" href="/areas/">All 45 Locations &rarr;</a></div></div></li>',
+        f'<li><a href="/guides/"{guides_cur}>Guides</a></li>',
+        f'<li><a href="/guides/plumbing-quote-checklist/"{quote_cur}>Quote list</a></li>',
+        f'<li><a href="/how-it-works/"{how_cur}>How it works</a></li>',
+    ])
 
 
 def inferred_parents(page: dict) -> list[dict]:

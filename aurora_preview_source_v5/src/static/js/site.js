@@ -4,15 +4,41 @@
   if (button && nav) {
     var desktop = window.matchMedia("(min-width: 860px)");
 
+    var dropdowns = Array.prototype.slice.call(nav.querySelectorAll(".nav-dropdown"));
+
+    function closeDropdowns(except) {
+      dropdowns.forEach(function (dd) {
+        if (dd === except) return;
+        dd.classList.remove("is-open");
+        var t = dd.querySelector(".nav-dd-toggle");
+        if (t) t.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    dropdowns.forEach(function (dd) {
+      var toggle = dd.querySelector(".nav-dd-toggle");
+      if (!toggle) return;
+      toggle.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var willOpen = !dd.classList.contains("is-open");
+        closeDropdowns(dd);
+        dd.classList.toggle("is-open", willOpen);
+        toggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+    });
+
     function setOpen(open) {
       button.setAttribute("aria-expanded", open ? "true" : "false");
       nav.classList.toggle("is-open", open);
+      if (!open) closeDropdowns(null);
     }
 
     function sync() {
       if (desktop.matches) {
         nav.classList.remove("is-open");
         button.setAttribute("aria-expanded", "true");
+        closeDropdowns(null);
       } else if (!nav.classList.contains("is-open")) {
         button.setAttribute("aria-expanded", "false");
       }
@@ -24,11 +50,23 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !desktop.matches) setOpen(false);
+      if (event.key === "Escape") {
+        closeDropdowns(null);
+        if (!desktop.matches) setOpen(false);
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest(".nav-dropdown")) {
+        closeDropdowns(null);
+      }
     });
 
     nav.addEventListener("click", function (event) {
-      if (event.target.closest("a") && !desktop.matches) setOpen(false);
+      if (event.target.closest("a")) {
+        closeDropdowns(null);
+        if (!desktop.matches) setOpen(false);
+      }
     });
 
     if (typeof desktop.addEventListener === "function") {
